@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Complete, Metrizable, Non-Compact Bohr-Compact Abelian Group (MathOverflow 271680)"
+  description: >-
+    Unconditional, universe-polymorphic Lean 4 disproof of MathOverflow question
+    271680 (posed by Taras Banakh, June 2017), with companion AMS LaTeX paper in
+    paper/mathoverflow_271680.tex. Proves across every universe level Type u
+    that not every complete, Bohr-compact Abelian topological group is compact:
+    the countable Boolean product G = prod_{n >= 0} (Z/2Z)^{n+1}, equipped with
+    the translation-invariant supremum normalized block-Hamming metric
+    d(x, y) = sup_n |{i : x_{n,i} != y_{n,i}}| / (n + 1), is a complete,
+    metrizable, non-compact, nowhere-separable Abelian topological group of
+    exponent 2 whose continuous homomorphisms into any compact Hausdorff
+    topological group K (in any universe Type v) are automatically continuous
+    for the compact product topology and hence have compact image. Also proves
+    Pontryagin character separation for compact Hausdorff Boolean groups from
+    first principles via Haar convolution and the spectral theorem for compact
+    self-adjoint operators, Circle-character compatibility (showing sharpness of
+    local quasi-convexity in the Chasco-Martin-Peinador-Tarieladze 1999 Mackey
+    theorem), and connectedness plus minimal almost periodicity of the quotient
+    by the closed vanishing-weight subgroup.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.GN", "math.GR", "math.FA"]
+  msc2020: ["22A05", "22B05", "43A40", "54H11", "47B07"]
+
+sources:
+  - title: "A Complete, Metrizable, Non-Compact Bohr-Compact Abelian Topological Group: A Disproof of MathOverflow Question 271680"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_271680.tex"
+    relationship: "other"
+    note: "Original construction of the complete metrizable supremum block-Hamming Boolean group resolving Taras Banakh's MathOverflow question 271680 in the negative across all universes, together with self-contained Boolean Pontryagin character separation, Circle-character compatibility, local non-separability (and a positive Baire-category theorem in the locally separable Polish case), connectedness and minimal almost periodicity of the vanishing-weight quotient, and standalone AMS LaTeX exposition (paper/mathoverflow_271680.tex, paper/mathoverflow_271680.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Is an Abelian topological group compact if it is complete and Bohr-compact?"
+    contributors:
+      - name: "Taras Banakh"
+        role: "problem-proposer"
+    id: "https://mathoverflow.net/questions/271680"
+    type: "web post"
+    location: "https://mathoverflow.net/questions/271680"
+    relationship: "background"
+    note: "MathOverflow question 271680 (June 2017) defining Bohr-compact topological groups and asking whether every (complete) Bohr-compact Abelian topological group is compact."
+    license: "CC-BY-SA-3.0"
+    author_endorsement: "not-contacted"
+  - title: "On Mackey topology for groups"
+    authors:
+      - "Maria Jesus Chasco"
+      - "Elena Martin-Peinador"
+      - "Vaja Tarieladze"
+    id: "https://doi.org/10.4064/sm-132-3-257-284"
+    type: "article"
+    location: "Studia Mathematica 132 (1999), no. 3, 257-284"
+    relationship: "background"
+    note: "Proves that every compact Abelian group is a Mackey group in the class of locally quasi-convex Abelian topological groups; our counterexample shows local quasi-convexity cannot be dropped even among complete metrizable Boolean groups."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Uniform boundedness for groups"
+    authors:
+      - "Irving Glicksberg"
+    id: "https://doi.org/10.4153/CJM-1962-018-8"
+    type: "article"
+    location: "Canadian Journal of Mathematics 14 (1962), 269-276"
+    relationship: "background"
+    note: "Proves that locally compact Abelian groups respect compactness, ruling out locally compact counterexamples to Banakh's question."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete, self-contained, unconditional universe-polymorphic disproof of
+    MathOverflow question 271680 across every universe Type u, metrizable
+    exponent-2 cross-universe Bohr-compactness theorem, self-contained Boolean
+    Pontryagin character separation, failure of separability on every open ball,
+    Circle-character compatibility with the compact product topology, and
+    connectedness plus minimal almost periodicity of the vanishing-weight
+    quotient.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system constructing and formalizing the supremum block-Hamming Boolean group, modular residue-class block splitting, Haar-convolution Boolean Pontryagin character separation, and structural companion theorems in Lean 4, with independent referee and comparator verification and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 40 minutes end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 271680; formalized over 15 minimal Mathlib imports without sorry, decide, native_decide, maxHeartbeats overrides, or non-standard axioms."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents discovered the complete metrizable block-Hamming counterexample and companion structure theorems, wrote Mathoverflow271680.lean, and prepared paper/mathoverflow_271680.tex."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and comparator against a 46-line pure-Mathlib Challenge.lean across all universes (zero sorry, zero decide or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, Quot.sound), verbatim statement-fidelity audit against Taras Banakh's MathOverflow question 271680, and programmatic declaration-level alignment check against paper/mathoverflow_271680.tex."
+
+alignment:
+  namespace: "Mathoverflow271680"
+  statements:
+    - source: "Theorem 1.2 (paper/mathoverflow_271680.tex); universe-polymorphic disproof of MathOverflow 271680"
+      lean: "Mathoverflow271680.mathoverflow_271680"
+      module: "Mathoverflow271680"
+      status: "proved"
+      note: "Proves in every universe Type u that not every complete, Bohr-compact Abelian topological group is compact."
+    - source: "Theorem 1.2 (paper/mathoverflow_271680.tex); complete metrizable Boolean counterexample with cross-universe Bohr-compactness"
+      lean: "Mathoverflow271680.exists_metrizable_bohrCompact_noncompact"
+      module: "Mathoverflow271680"
+      status: "proved"
+      note: "Exhibits in every universe Type u a complete, metrizable, Bohr-compact, non-compact commutative topological group of exponent 2 whose continuous homomorphisms into any compact Hausdorff topological group K : Type v have compact image."
+    - source: "Theorem 1.3 (paper/mathoverflow_271680.tex); Pontryagin character separation for compact Hausdorff Boolean groups"
+      lean: "Mathoverflow271680.exists_continuous_char_ne_one"
+      module: "Mathoverflow271680"
+      status: "proved"
+      note: "Proves from first principles in every universe Type u that continuous homomorphisms into the discrete two-element group separate points of any compact Hausdorff commutative topological group of exponent 2."
+    - source: "Theorem 1.4(i)-(iii) (paper/mathoverflow_271680.tex); local non-separability, Circle-character compatibility, and connected minimally almost periodic quotient"
+      lean: "Mathoverflow271680.BlockHammingBase.vanishingQuotient_connectedSpace"
+      module: "Mathoverflow271680"
+      status: "proved"
+      note: "Together with not_isSeparable_ball, continuous_circle_char_iff, isClosed_vanishingSubgroup, and vanishingQuotient_minAP, establishes the fine topological and dual structure of the block-Hamming group."
